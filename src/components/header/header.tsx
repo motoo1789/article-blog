@@ -1,7 +1,7 @@
 export default function Header() {
   return (
     <>
-      <header className="sticky flex items-center justify-between top-0 z-50 py-6 px-4 w-full border-b-2">
+      <header className="sticky flex items-center justify-between top-0 left-0 right-0 z-50 py-6 px-4 w-full border-b-2 bg-white">
         <div className="text-gray-800 text-3xl font-bold">Motoos Articles</div>
         <div className="">
           <svg
