@@ -41,6 +41,7 @@ model Tag {
   id       Int       @id @default(autoincrement())
   name     String    @unique
   articles Article[] @relation("ArticleTags") // ← Article モデルとリレーション
+  color    String    @default("#000000")
 }
 
 model User {
