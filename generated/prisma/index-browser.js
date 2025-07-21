@@ -141,7 +141,8 @@ exports.Prisma.IconScalarFieldEnum = {
 
 exports.Prisma.TagScalarFieldEnum = {
   id: 'id',
-  name: 'name'
+  name: 'name',
+  color: 'color'
 };
 
 exports.Prisma.UserScalarFieldEnum = {

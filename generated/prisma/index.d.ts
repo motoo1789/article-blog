@@ -3573,16 +3573,19 @@ export namespace Prisma {
   export type TagMinAggregateOutputType = {
     id: number | null
     name: string | null
+    color: string | null
   }
 
   export type TagMaxAggregateOutputType = {
     id: number | null
     name: string | null
+    color: string | null
   }
 
   export type TagCountAggregateOutputType = {
     id: number
     name: number
+    color: number
     _all: number
   }
 
@@ -3598,16 +3601,19 @@ export namespace Prisma {
   export type TagMinAggregateInputType = {
     id?: true
     name?: true
+    color?: true
   }
 
   export type TagMaxAggregateInputType = {
     id?: true
     name?: true
+    color?: true
   }
 
   export type TagCountAggregateInputType = {
     id?: true
     name?: true
+    color?: true
     _all?: true
   }
 
@@ -3700,6 +3706,7 @@ export namespace Prisma {
   export type TagGroupByOutputType = {
     id: number
     name: string
+    color: string
     _count: TagCountAggregateOutputType | null
     _avg: TagAvgAggregateOutputType | null
     _sum: TagSumAggregateOutputType | null
@@ -3724,6 +3731,7 @@ export namespace Prisma {
   export type TagSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    color?: boolean
     articles?: boolean | Tag$articlesArgs<ExtArgs>
     _count?: boolean | TagCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tag"]>
@@ -3731,19 +3739,22 @@ export namespace Prisma {
   export type TagSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    color?: boolean
   }, ExtArgs["result"]["tag"]>
 
   export type TagSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    color?: boolean
   }, ExtArgs["result"]["tag"]>
 
   export type TagSelectScalar = {
     id?: boolean
     name?: boolean
+    color?: boolean
   }
 
-  export type TagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name", ExtArgs["result"]["tag"]>
+  export type TagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "color", ExtArgs["result"]["tag"]>
   export type TagInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     articles?: boolean | Tag$articlesArgs<ExtArgs>
     _count?: boolean | TagCountOutputTypeDefaultArgs<ExtArgs>
@@ -3759,6 +3770,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       name: string
+      color: string
     }, ExtArgs["result"]["tag"]>
     composites: {}
   }
@@ -4185,6 +4197,7 @@ export namespace Prisma {
   interface TagFieldRefs {
     readonly id: FieldRef<"Tag", 'Int'>
     readonly name: FieldRef<"Tag", 'String'>
+    readonly color: FieldRef<"Tag", 'String'>
   }
     
 
@@ -5773,7 +5786,8 @@ export namespace Prisma {
 
   export const TagScalarFieldEnum: {
     id: 'id',
-    name: 'name'
+    name: 'name',
+    color: 'color'
   };
 
   export type TagScalarFieldEnum = (typeof TagScalarFieldEnum)[keyof typeof TagScalarFieldEnum]
@@ -6019,12 +6033,14 @@ export namespace Prisma {
     NOT?: TagWhereInput | TagWhereInput[]
     id?: IntFilter<"Tag"> | number
     name?: StringFilter<"Tag"> | string
+    color?: StringFilter<"Tag"> | string
     articles?: ArticleListRelationFilter
   }
 
   export type TagOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
+    color?: SortOrder
     articles?: ArticleOrderByRelationAggregateInput
   }
 
@@ -6034,12 +6050,14 @@ export namespace Prisma {
     AND?: TagWhereInput | TagWhereInput[]
     OR?: TagWhereInput[]
     NOT?: TagWhereInput | TagWhereInput[]
+    color?: StringFilter<"Tag"> | string
     articles?: ArticleListRelationFilter
   }, "id" | "name">
 
   export type TagOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
+    color?: SortOrder
     _count?: TagCountOrderByAggregateInput
     _avg?: TagAvgOrderByAggregateInput
     _max?: TagMaxOrderByAggregateInput
@@ -6053,6 +6071,7 @@ export namespace Prisma {
     NOT?: TagScalarWhereWithAggregatesInput | TagScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Tag"> | number
     name?: StringWithAggregatesFilter<"Tag"> | string
+    color?: StringWithAggregatesFilter<"Tag"> | string
   }
 
   export type UserWhereInput = {
@@ -6252,38 +6271,45 @@ export namespace Prisma {
 
   export type TagCreateInput = {
     name: string
+    color?: string
     articles?: ArticleCreateNestedManyWithoutTagsInput
   }
 
   export type TagUncheckedCreateInput = {
     id?: number
     name: string
+    color?: string
     articles?: ArticleUncheckedCreateNestedManyWithoutTagsInput
   }
 
   export type TagUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
     articles?: ArticleUpdateManyWithoutTagsNestedInput
   }
 
   export type TagUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
     articles?: ArticleUncheckedUpdateManyWithoutTagsNestedInput
   }
 
   export type TagCreateManyInput = {
     id?: number
     name: string
+    color?: string
   }
 
   export type TagUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
   }
 
   export type TagUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
   }
 
   export type UserCreateInput = {
@@ -6560,6 +6586,7 @@ export namespace Prisma {
   export type TagCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    color?: SortOrder
   }
 
   export type TagAvgOrderByAggregateInput = {
@@ -6569,11 +6596,13 @@ export namespace Prisma {
   export type TagMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    color?: SortOrder
   }
 
   export type TagMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    color?: SortOrder
   }
 
   export type TagSumOrderByAggregateInput = {
@@ -6932,11 +6961,13 @@ export namespace Prisma {
 
   export type TagCreateWithoutArticlesInput = {
     name: string
+    color?: string
   }
 
   export type TagUncheckedCreateWithoutArticlesInput = {
     id?: number
     name: string
+    color?: string
   }
 
   export type TagCreateOrConnectWithoutArticlesInput = {
@@ -7004,6 +7035,7 @@ export namespace Prisma {
     NOT?: TagScalarWhereInput | TagScalarWhereInput[]
     id?: IntFilter<"Tag"> | number
     name?: StringFilter<"Tag"> | string
+    color?: StringFilter<"Tag"> | string
   }
 
   export type UserUpsertWithoutArticlesInput = {
@@ -7222,16 +7254,19 @@ export namespace Prisma {
 
   export type TagUpdateWithoutArticlesInput = {
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
   }
 
   export type TagUncheckedUpdateWithoutArticlesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
   }
 
   export type TagUncheckedUpdateManyWithoutArticlesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    color?: StringFieldUpdateOperationsInput | string
   }
 
   export type ArticleCreateManyIconInput = {
