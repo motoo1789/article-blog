@@ -1,15 +1,19 @@
-export default function ArticleInfo() {
+import { ArticleSummary } from "@/type/type";
+import Tag from "../atoms/tag";
+
+interface ArticleInfoProps {
+  articleInfo: ArticleSummary;
+}
+
+export default function ArticleInfo(props: ArticleInfoProps) {
   return (
     <>
       <div className="p-4">
-          <p className="pb-2">俺が考えたNextの最強勉強方法</p>
+          <p className="pb-2">{props.articleInfo.title}</p>
           <div className="flex flex-wrap gap-2">
-            <p className="rounded-full bg-amber-100 px-2 py-1 text-sm font-black">
-              タグ1
-            </p>
-            <p className="rounded-full bg-blue-100 px-2 py-1 text-sm font-black">
-              タグ2
-            </p>
+            {props.articleInfo.tags.map((tag) => {
+              return <Tag key={tag.id} tag={tag.name} color={tag.color} />
+            })}
           </div>
         </div>
     </>
