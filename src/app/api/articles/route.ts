@@ -107,13 +107,6 @@ export async function getArticles(req: NextRequest) {
     const articles = await prisma.article.findMany(option);
     console.log(`📊 Found ${articles.length} articles`);
 
-    // 各記事のタグも表示
-    articles.forEach((article) => {
-      console.log(
-        `📝 Article: "${article.title}" - Tags: [${article.tags.map((tag) => tag.name).join(", ")}]`,
-      );
-    });
-
     return NextResponse.json(articles, { status: 200 });
   } catch (error) {
     console.error("❌ Error fetching articles:", error);
