@@ -12,5 +12,6 @@ module.exports = {
       collections: 
         getIconCollections(['mdi',  'simple-icons']),
     }),
+    require('@tailwindcss/typography'), 
   ],
 } satisfies Config

@@ -1,9 +1,16 @@
 "use client";
 import { useState } from "react";
 import clsx from "clsx";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from 'remark-gfm';
+import MarkdownPreview from '@uiw/react-markdown-preview';
+import "easymde/dist/easymde.min.css";
+import "github-markdown-css";
+
 
 export default function CreatePage() {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false);
+  const [markdownValue, setMarkdownValue] = useState("");
   const dropDwonHandler = () => {
     setIsDropDownOpen(!isDropDownOpen);
     console.log(isDropDownOpen);
@@ -108,20 +115,30 @@ export default function CreatePage() {
 
       {/* 記事の入力コンポーネント */}
       <div className="flex flex-1 flex-col gap-4">
-        <div className="flex h-full gap-4">
-          <div className="flex w-full flex-col">
+        <div className="flex flex-1 gap-4">
+          <div className="flex flex-1 flex-col">
             <label className="mb-2 block p-2.5 text-sm font-medium text-gray-900 dark:text-white">
               本文入力
             </label>
-            <textarea defaultValue="" className="w-full flex-1 p-2.5 rounded-lg border overflow-y-auto resize-none border-gray-300 bg-gray-50  dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400" />
+            {/* <SimpleMde value={markdownValue} onChange={onChangeMarkdown} /> */}
+
+            <textarea
+              defaultValue=""
+              onChange={(e) => setMarkdownValue(e.target.value)}
+              className="w-full flex-1 resize-none overflow-y-auto rounded-lg border border-gray-300 bg-gray-50 p-2.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+            />
           </div>
 
-          <div className="flex w-full flex-col">
+          <div className="flex flex-1 flex-col">
             <label className="mb-2 block p-2.5 text-sm font-medium text-gray-900 dark:text-white">
               プレビュー
             </label>
-            <div className="w-full flex-1 p-2.5 rounded-lg border border-gray-300 bg-white  dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400">
-              bbbb
+            <div className="markdown-body  min-h-0 w-full flex-1 overflow-y-auto rounded-lg border border-gray-300 bg-white p-2.5 dark:border-gray-600 dark:prose-invert dark:bg-gray-700 dark:text-white">
+              <ReactMarkdown>
+                {markdownValue ||
+                  "# 見出し1\n\n## 見出し2\n\n### 見出し3\n\n**太字のテスト**\n\n*斜体のテスト*\n\n- リスト項目1\n- リスト項目2\n\n> 引用テスト\n\n[リンクテスト](https://example.com)"}
+              </ReactMarkdown>
+              {/* <MarkdownPreview source={markdownValue} style={{ padding: 4 }} /> */}
             </div>
           </div>
         </div>
