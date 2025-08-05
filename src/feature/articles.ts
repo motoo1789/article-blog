@@ -1,6 +1,3 @@
-import { PrismaClient } from "../../../generated/prisma";
-
-const prisma = new PrismaClient();
 
 const API_BASE_URL =
   (typeof window !== "undefined" ? "" : process.env.NEXT_PUBLIC_API_URL) ||
@@ -41,3 +38,32 @@ export async function getArticles(query?: string) {
     throw error;
   }
 }
+
+
+
+export async function postArticle(articleData: any) {
+  console.log("postArticle called with formData:");
+  try {
+    const response = await fetch('/api/articles', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(articleData),
+    });
+    
+    if (response.ok) {
+      console.log("Article posted successfully");
+      const result = await response.json();
+      return result;
+    } else {
+      console.error("Failed to post article:", response.status);
+      const error = await response.json();
+      console.error("Error details:", error);
+    }
+  } catch (error) {
+    console.error("Network error:", error);
+  }
+}
+
+

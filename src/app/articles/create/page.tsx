@@ -10,6 +10,7 @@ import MarkdownPreview from "@uiw/react-markdown-preview";
 import "easymde/dist/easymde.min.css";
 import "github-markdown-css";
 import RoundButton from "@/components/ui/RoundButton";
+import { postArticle } from "@/feature/articles";
 
 export default function CreatePage() {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false);
@@ -19,11 +20,11 @@ export default function CreatePage() {
 
   const articleSchema = z.object({
     title: z
-      .string()
+      .string({ message: "型が違います"})
       .min(1, { message: "タイトルは必須です" })
       .max(50, { message: "タイトルは50文字以内にしてください" }),
     tags: z
-      .array(z.string())
+      .array(z.string({ message: "型が違います"}))
       .min(1, { message: "タグは必須です" })
       .max(5, "タグは５つまでつけられます"),
     body: z
@@ -57,6 +58,7 @@ export default function CreatePage() {
       body: "",
       publishDate: new Date(),
       publishTime: "",
+      publishStatus: "private",
     },
   });
 
@@ -65,37 +67,35 @@ export default function CreatePage() {
     console.log(isDropDownOpen);
   };
 
-  const  popup = () => {
+  const popup = () => {
     console.log("popup");
     setIsPopupOpen(true);
   };
 
-  const postArticle = () => {
-    console.log("postArticle");
-    // 入力されている内容を全て取得
-    const formData = new FormData();
-    formData.append("title", watch("title") ?? "");
+  const publish = (data: ArticleFormData) => {
+    console.log("postArticle called with data:", data);
 
-    // tags: string[] → 複数値としてappend
-    const tags = watch("tags") ?? [];
-    if (Array.isArray(tags)) {
-      tags.forEach((tag: string) => {
-        formData.append("tags", tag);
-      });
-    }
+    // handleSubmitで渡されるバリデーション済みデータを使用
+    // publishDateとpublishTimeを連結
+    const publishedAt = new Date(data.publishDate);
+    const [hours, minutes] = data.publishTime.split(':');
+    publishedAt.setHours(parseInt(hours), parseInt(minutes), 0, 0);
 
-    formData.append("body", watch("body") ?? "");
-
-    // publishDate: Date → ISO文字列に変換
-    const publishDate = watch("publishDate");
-    formData.append(
-      "publishDate",
-      publishDate instanceof Date ? publishDate.toISOString() : ""
-    );
-
-    formData.append("publishTime", watch("publishTime") ?? "");
-    formData.append("publishStatus", watch("publishStatus") ?? "");
-  }
+    // API側が期待するJSON形式でデータを準備
+    const articleData = {
+      title: data.title,
+      body: data.body,
+      tagIds: data.tags.map(tag => parseInt(tag)), // stringをnumberの配列に変換
+      publishedAt: publishedAt.toISOString(),
+      published: data.publishStatus === "public", // booleanに変換
+      authorId: 1, // numberとして送信
+      iconId: 1,   // numberとして送信
+    };
+    
+    console.log("FormData contents:", articleData);
+    // ここで実際のAPI呼び出しを行う
+    postArticle(articleData);
+  };
 
   return (
     <div className="flex h-full flex-col">
@@ -160,15 +160,14 @@ export default function CreatePage() {
           </svg>
         </button>
 
-        
         <div
           className={clsx(
             "sticky z-10 w-full rounded-b-lg border border-t-0 border-gray-300 bg-white shadow-lg",
             "dark:border-gray-600 dark:bg-gray-700",
             {
               hidden: !isDropDownOpen,
-              block:  isDropDownOpen
-            }
+              block: isDropDownOpen,
+            },
           )}
         >
           <ul className="space-y-3 p-3 text-sm text-gray-700 dark:text-gray-200">
@@ -178,7 +177,7 @@ export default function CreatePage() {
                   {...register("tags")}
                   id="checkbox-item-1"
                   type="checkbox"
-                  value="Next.js"
+                  value="2"
                   name="tags"
                   className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
                 />
@@ -186,7 +185,7 @@ export default function CreatePage() {
                   htmlFor="checkbox-item-1"
                   className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
                 >
-                  Next.js
+                  React
                 </label>
               </div>
             </li>
@@ -196,7 +195,7 @@ export default function CreatePage() {
                   {...register("tags")}
                   id="checkbox-item-2"
                   type="checkbox"
-                  value="TypeScript"
+                  value="1"
                   name="tags"
                   className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
                 />
@@ -210,10 +209,9 @@ export default function CreatePage() {
             </li>
           </ul>
         </div>
-        
       </div>
-      {errors.tags?.message && (
-        <p className="text-sm text-red-500">{errors.tags.message}</p>
+      {errors.tags && (
+        <p className="text-sm text-red-500">{errors.tags[0]?.message || errors.tags.message }</p>
       )}
 
       {/* 記事の入力コンポーネント */}
@@ -300,12 +298,13 @@ export default function CreatePage() {
                 日付
               </label>
               <input
-                {...register("publishDate")}
+                {...register("publishDate", { valueAsDate: true })}
                 onChange={(e) => {
-                  register("publishDate").onChange(e); // フィールド更新
+                  register("publishDate", { valueAsDate: true }).onChange(e); // フィールド更新
                   trigger("publishDate"); // 手動でバリデーション実行
                 }}
                 type="date"
+                name="publishDate"
                 id="open_time"
                 className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
               />
@@ -327,6 +326,7 @@ export default function CreatePage() {
                 }}
                 type="time"
                 id="open_time"
+                name="publishTime"
                 className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
               />
               {errors.publishTime?.message && (
@@ -342,6 +342,7 @@ export default function CreatePage() {
                 <div className="flex items-center">
                   <input
                     {...register("publishStatus")}
+                    value="public"
                     className="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
                     id="publish-public"
                     name="publishStatus"
@@ -360,6 +361,7 @@ export default function CreatePage() {
                 <div className="flex items-center">
                   <input
                     {...register("publishStatus")}
+                    value="private"
                     className="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
                     id="publish-private"
                     name="publishStatus"
@@ -382,7 +384,12 @@ export default function CreatePage() {
                 {errors.publishStatus.message}
               </p>
             )}
-            <RoundButton label="設定" margin="m-4" onClick={handleSubmit(postArticle)} />
+
+            <RoundButton
+              label="設定"
+              margin="m-4"
+              onClick={handleSubmit(publish)}
+            />
             {/* <RoundButton label="投稿" onClick={() => {setIsPopupOpen(false)}} /> */}
           </div>
         </div>

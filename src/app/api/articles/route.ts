@@ -8,6 +8,7 @@ const prisma = new PrismaClient({
 // 記事作成
 export async function createArticle(req: NextRequest) {
   try {
+    console.log("createArticle called");
     const { title, body, tagIds, iconId, authorId, published, publishedAt } =
       await req.json();
 
@@ -119,4 +120,9 @@ export async function getArticles(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   return getArticles(req);
+}
+
+export async function POST(req: NextRequest) {
+  console.log("POST called");
+  return createArticle(req);
 }
