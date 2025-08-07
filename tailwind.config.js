@@ -6,6 +6,7 @@ module.exports = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   plugins: [
+    require('@tailwindcss/typography'), 
     iconsPlugin({
       // 個別のアイコンパッケージを使用する方法
       collections: {
