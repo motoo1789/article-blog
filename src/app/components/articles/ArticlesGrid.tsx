@@ -12,8 +12,6 @@ export default function ArticlesGrid(props: { query: string }) {
 
   const fetchArticles = async () => {
     try {
-      console.log("fetchArticles");
-      console.log(props.query);
       setLoading(true);
       setError(null);
       const responseArticles = await getArticles(props.query);
