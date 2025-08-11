@@ -67,3 +67,17 @@ export async function postArticle(articleData: any) {
 }
 
 
+export async function getArticle(id: string) {
+  console.log("getArticle called with id:", id);
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/articles/${id}`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch article");
+    } 
+    const article = await response.json();
+    return article;
+  } catch (error) {
+    console.error("Error fetching article:", error);
+    return null;
+  }
+}

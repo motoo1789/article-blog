@@ -1,6 +1,6 @@
 "use client";
 
-import { getArticles } from "@/feature/articles";
+import { getArticles } from "@/feature/articles/articles";
 import { ArticleSummary } from "@/type/type";
 import { useEffect, useState } from "react";
 import ArticleCard from "./ArticleCard";
@@ -25,8 +25,8 @@ export default function ArticlesGrid(props: { query: string }) {
 
   useEffect(() => {
     fetchArticles();
-  }, [props.query])
-  
+  }, [props.query]);
+
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3">
       {/* 記事カード */}
