@@ -10,7 +10,7 @@ import MarkdownPreview from "@uiw/react-markdown-preview";
 import "easymde/dist/easymde.min.css";
 import "github-markdown-css";
 import RoundButton from "@/components/ui/RoundButton";
-import { postArticle } from "@/feature/articles";
+import { postArticle } from "@/feature/articles/articles";
 
 export default function CreatePage() {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false);
@@ -20,11 +20,11 @@ export default function CreatePage() {
 
   const articleSchema = z.object({
     title: z
-      .string({ message: "型が違います"})
+      .string({ message: "型が違います" })
       .min(1, { message: "タイトルは必須です" })
       .max(50, { message: "タイトルは50文字以内にしてください" }),
     tags: z
-      .array(z.string({ message: "型が違います"}))
+      .array(z.string({ message: "型が違います" }))
       .min(1, { message: "タグは必須です" })
       .max(5, "タグは５つまでつけられます"),
     body: z
@@ -78,20 +78,20 @@ export default function CreatePage() {
     // handleSubmitで渡されるバリデーション済みデータを使用
     // publishDateとpublishTimeを連結
     const publishedAt = new Date(data.publishDate);
-    const [hours, minutes] = data.publishTime.split(':');
+    const [hours, minutes] = data.publishTime.split(":");
     publishedAt.setHours(parseInt(hours), parseInt(minutes), 0, 0);
 
     // API側が期待するJSON形式でデータを準備
     const articleData = {
       title: data.title,
       body: data.body,
-      tagIds: data.tags.map(tag => parseInt(tag)), // stringをnumberの配列に変換
+      tagIds: data.tags.map((tag) => parseInt(tag)), // stringをnumberの配列に変換
       publishedAt: publishedAt.toISOString(),
       published: data.publishStatus === "public", // booleanに変換
       authorId: 1, // numberとして送信
-      iconId: 1,   // numberとして送信
+      iconId: 1, // numberとして送信
     };
-    
+
     console.log("FormData contents:", articleData);
     // ここで実際のAPI呼び出しを行う
     postArticle(articleData);
@@ -211,7 +211,9 @@ export default function CreatePage() {
         </div>
       </div>
       {errors.tags && (
-        <p className="text-sm text-red-500">{errors.tags[0]?.message || errors.tags.message }</p>
+        <p className="text-sm text-red-500">
+          {errors.tags[0]?.message || errors.tags.message}
+        </p>
       )}
 
       {/* 記事の入力コンポーネント */}

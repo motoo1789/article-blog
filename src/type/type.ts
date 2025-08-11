@@ -25,3 +25,16 @@ export interface ArticleSummary {
   iconUrl: string;
   publishedAt: string;
 }
+
+export interface Article {
+  id: number;
+  title: string;
+  body: string;
+  content?: string;
+  published: boolean;
+  publishedAt: string;
+  like?: number;
+  tags?: Tag[];
+  author?: ArticlesUser;
+  icon?: Icon;
+}
