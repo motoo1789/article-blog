@@ -1,7 +1,10 @@
+// 
 import ArticleCard from "../components/articles/ArticleCard";
 import { ArticleSummary } from "@/type/type";
 import SearchSection from "../components/articles/SearchSection";
 import ArticlesGrid from "../components/articles/ArticlesGrid";
+import RoundButton from "@/components/ui/RoundButton";
+import { useState } from "react";
 
 export default async function ArticlesPage(props: {
   searchParams?: Promise<{
@@ -10,6 +13,7 @@ export default async function ArticlesPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const query = searchParams?.query || "";
+  
 
   return (
     <>
@@ -19,6 +23,8 @@ export default async function ArticlesPage(props: {
       {/* 検索フォーム */}
       {/* 記事カード */}
       <ArticlesGrid query={query} />
+
+      
     </>
   );
 }

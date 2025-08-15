@@ -1,16 +1,23 @@
 "use client";
 import Link from "next/link";
 import RoundButton from "../ui/RoundButton";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
+  const router = useRouter();
+
+  const handleCreate = () => {
+    router.push("/articles/create");
+  }
+
   return (
     <>
       <header className="sticky top-0 right-0 left-0 z-20 flex w-full items-center justify-between border-b-2 bg-white px-4 py-6">
-        <div className="text-3xl font-bold text-gray-800">Motoos Articles</div>
-        <div className="flex items-center gap-4">
-          <Link key={"createLink"} href={"/articles/create"} className="">
-            <RoundButton label="新規作成" onClick={() => {}} />
-          </Link>
+        <Link href={"/articles"}>
+          <div className="text-3xl font-bold text-gray-800">Motoos Articles</div>
+        </Link>
+        <div className="flex items-center gap-4"> 
+          <RoundButton label="新規作成" color="blue" colorStrong={500} onClick={() => { router.push("/articles/create")}} />
           <div className="">
             <svg
               className="h-10 w-10 text-gray-600"
