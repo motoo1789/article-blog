@@ -12,7 +12,7 @@ export default function ArticleInfo(props: ArticleInfoProps) {
         <p className="pb-2">{props.articleInfo.title}</p>
         <div className="flex flex-wrap gap-2">
           {props.articleInfo.tags.map((tag) => {
-            return <Tag key={tag.id} tag={tag.name} color={tag.color} />
+            return <Tag key={tag.id} tag={tag.name} color={tag.color} colorStrong={100} />
           })}
         </div>
       </div>

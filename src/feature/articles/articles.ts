@@ -81,3 +81,24 @@ export async function getArticle(id: string) {
     return null;
   }
 }
+
+export async function deleteArticle(id: string | null) {
+  console.log("deleteArticle called with id:", id);
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/articles/${id}`, {
+      method: 'DELETE',
+      body: JSON.stringify({ id: id }),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+    if (!response.ok) {
+      throw new Error("Failed to fetch article");
+    } 
+    const article = await response.json();
+    return article.message;
+  } catch (error) {
+    console.error("Error fetching article:", error);
+    return null;
+  }
+}

@@ -95,13 +95,14 @@ export default function CreatePage() {
     console.log("FormData contents:", articleData);
     // ここで実際のAPI呼び出しを行う
     postArticle(articleData);
+    setIsPopupOpen(false);
   };
 
   return (
     <div className="flex h-full flex-col">
       <div className="mb-4 flex justify-between gap-4">
         <div className="text-3xl font-bold">新規作成</div>
-        <RoundButton label="投稿設定" onClick={popup} />
+        <RoundButton label="投稿設定" color="blue" colorStrong={500} onClick={popup} />
       </div>
 
       <div>
@@ -390,6 +391,8 @@ export default function CreatePage() {
             <RoundButton
               label="設定"
               margin="m-4"
+              color="blue"
+              colorStrong={500}
               onClick={handleSubmit(publish)}
             />
             {/* <RoundButton label="投稿" onClick={() => {setIsPopupOpen(false)}} /> */}
