@@ -6,8 +6,10 @@ import { useEffect, useState } from "react";
 import ArticleCard from "./ArticleCard";
 import RoundButton from "@/components/ui/RoundButton";
 import clsx from "clsx";
+import { useRouter } from "next/navigation";
 
 export default function ArticlesGrid(props: { query: string }) {
+  const router = useRouter();
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +58,7 @@ export default function ArticlesGrid(props: { query: string }) {
               key={article.id}
               article={article}
               popup={() => setIsPopupOpen(String(article.id))}
+              edit ={() => router.push(`/articles/edit/${article.id}`)}
             />
           );
         })}

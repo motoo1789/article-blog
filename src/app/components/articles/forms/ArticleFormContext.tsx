@@ -19,7 +19,7 @@ export const articleSchema = z.object({
     .string()
     .min(1, { message: "本文は必須です" })
     .max(10000, { message: "本文は10000文字以内にしてください" }),
-  publishDate: z.date({ message: "公開日は必須です" }),
+  publishDate: z.string({ message: "公開日は必須です" }),
   publishTime: z.string().min(1, { message: "公開時間は必須です" }),
   publishStatus: z.enum(["public", "private"], {
     message: "公開ステータスを選択してください",
@@ -40,7 +40,10 @@ interface ArticleFormProviderProps {
   onSubmit: (data: ArticleFormData) => void;
 }
 
-export function ArticleFormProvider({ children, onSubmit }: ArticleFormProviderProps) {
+export function ArticleFormProvider({
+  children,
+  onSubmit,
+}: ArticleFormProviderProps) {
   const form = useForm<ArticleFormData>({
     resolver: zodResolver(articleSchema),
     mode: "onTouched",
@@ -49,7 +52,7 @@ export function ArticleFormProvider({ children, onSubmit }: ArticleFormProviderP
       title: "",
       tags: [],
       body: "",
-      publishDate: new Date(),
+      publishDate: new Date().toISOString().split("T")[0],
       publishTime: "",
       publishStatus: "private",
     },

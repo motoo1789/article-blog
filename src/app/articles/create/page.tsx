@@ -47,14 +47,13 @@ export default function CreatePage() {
           />
         </div>
 
-        <TitleInput />
+        <TitleInput value={undefined} />
         <TagSelector />
-        <MarkdownEditor />
+        <MarkdownEditor value={undefined} />
 
         <PublishSettingsModal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
-        />
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)} publishDate={undefined} publishStatus={""}        />
       </div>
     </ArticleFormProvider>
   );

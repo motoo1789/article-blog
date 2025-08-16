@@ -1,14 +1,21 @@
 "use client";
 
+import { useEffect } from "react";
 import RoundButton from "@/components/ui/RoundButton";
 import { useArticleForm } from "./ArticleFormContext";
 
 interface PublishSettingsModalProps {
+  publishDate: Date | undefined;
+  publishTime: string | undefined;
+  publishStatus: "public" | "private";
   isOpen: boolean;
   onClose: () => void;
 }
 
 export default function PublishSettingsModal({
+  publishDate,
+  publishTime,
+  publishStatus,
   isOpen,
   onClose,
 }: PublishSettingsModalProps) {
@@ -18,9 +25,26 @@ export default function PublishSettingsModal({
       formState: { errors },
       trigger,
       handleSubmit,
+      setValue,
     },
     onSubmit,
   } = useArticleForm();
+
+  // publishDateがunefinedでなければ公開日時の値を作る
+  const defaultPublishDate = publishDate || new Date();
+  const prevDate = defaultPublishDate.toISOString().split("T")[0];
+
+  // publishTimeがあればそれを使用、なければdefaultPublishDateから時間を取得
+  const prevDateTime =
+    publishTime ||
+    defaultPublishDate.toISOString().split("T")[1].substring(0, 5); // HH:MM形式に変換
+
+  // propsで渡された値をフォームの初期値として設定
+  useEffect(() => {
+    setValue("publishDate", prevDate);
+    setValue("publishTime", prevDateTime);
+    setValue("publishStatus", publishStatus);
+  }, [setValue, prevDate, prevDateTime, publishStatus]);
 
   if (!isOpen) return null;
 
@@ -56,13 +80,14 @@ export default function PublishSettingsModal({
             公開日
           </label>
           <input
-            {...register("publishDate", { valueAsDate: true })}
+            {...register("publishDate")}
             onChange={(e) => {
-              register("publishDate", { valueAsDate: true }).onChange(e);
+              register("publishDate").onChange(e);
               trigger("publishDate");
             }}
             type="date"
             className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+            value={prevDate}
           />
           {errors.publishDate?.message && (
             <p className="text-sm text-red-500">{errors.publishDate.message}</p>
@@ -81,6 +106,7 @@ export default function PublishSettingsModal({
             }}
             type="time"
             className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+            value={prevDateTime}
           />
           {errors.publishTime?.message && (
             <p className="text-sm text-red-500">{errors.publishTime.message}</p>
@@ -97,6 +123,7 @@ export default function PublishSettingsModal({
                 className="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
                 id="publish-public"
                 type="radio"
+                checked={publishStatus === "public"}
               />
               <div className="ml-3 text-sm">
                 <label
@@ -115,6 +142,7 @@ export default function PublishSettingsModal({
                 className="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
                 id="publish-private"
                 type="radio"
+                checked={publishStatus === "private"}
               />
               <div className="ml-3 text-sm">
                 <label

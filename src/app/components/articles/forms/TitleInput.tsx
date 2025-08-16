@@ -2,15 +2,19 @@
 
 import { useArticleForm } from "./ArticleFormContext";
 
-export default function TitleInput() {
+export default function TitleInput(props: { value: string | undefined }) {
   const {
     form: {
       register,
       formState: { errors },
       trigger,
+      setValue,
     },
   } = useArticleForm();
-
+  if(props.value && props.value !== ""){
+    setValue("title", props.value);
+  }
+  
   return (
     <div>
       <label className="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
