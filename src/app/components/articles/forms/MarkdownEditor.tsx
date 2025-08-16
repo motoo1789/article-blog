@@ -1,18 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import { useArticleForm } from "./ArticleFormContext";
 
-export default function MarkdownEditor() {
+export default function MarkdownEditor(props: { value?: string }) {
   const [markdownValue, setMarkdownValue] = useState("");
   const {
     form: {
       register,
       formState: { errors },
       trigger,
+      setValue,
     },
   } = useArticleForm();
+
+  // propsで渡された値をフォームとmarkdownValueに設定
+  useEffect(() => {
+    if (props.value) {
+      setMarkdownValue(props.value);
+      setValue("body", props.value);
+    }
+  }, [props.value, setValue]);
 
   return (
     <>
@@ -27,12 +36,12 @@ export default function MarkdownEditor() {
 
             <textarea
               {...register("body")}
+              value={markdownValue}
               onChange={(e) => {
                 setMarkdownValue(e.target.value);
                 register("body").onChange(e); // フィールド更新
                 trigger("body"); // 手動でバリデーション実行
               }}
-              defaultValue=""
               className="min-h-0 w-full flex-1 resize-none overflow-y-auto rounded-lg border border-gray-300 bg-gray-50 p-2.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
             />
           </div>
@@ -41,10 +50,7 @@ export default function MarkdownEditor() {
             <label className="mb-2 block p-2.5 text-sm font-medium text-gray-900 dark:text-white">
               プレビュー
             </label>
-            <div
-              style={{ height: 0 }}
-              className="min-h-0 w-full flex-1 overflow-y-auto rounded-lg border border-gray-300 bg-white p-2.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-            >
+            <div className="min-h-0 w-full flex-1 overflow-y-auto rounded-lg border border-gray-300 bg-white p-2.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
               <div className="markdown-body dark:prose-invert overflow-y-auto">
                 <ReactMarkdown>
                   {markdownValue ||
