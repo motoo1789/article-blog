@@ -8,6 +8,7 @@ import { getTags } from "@/feature/articles/tags";
 
 export default function TagSelector() {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false);
+  const [error, setError] = useState(false);
   const {
     form: {
       register,
@@ -18,15 +19,21 @@ export default function TagSelector() {
   const [tags, setTags] = useState<Tag[] | null>(null);
   useEffect(() => {
     try {
-      getTags().then((resTags) => {
-        console.log("edit page useEffect fetchedArticle", resTags);
-        setTags(resTags);
-      });
+      getTags()
+        .then((resTags) => {
+          console.log("edit page useEffect fetchedArticle", resTags);
+          setTags(resTags);
+        })
+        .catch((err) => {
+          setError(true);
+          console.log("Error fetching tags:", err);
+        });
     } catch (err) {
       setError(true);
-      console.log("Error fetching article:", err);
+      console.log("Error fetching tags:", err);
     }
   }, []);
+
   return (
     <div className="py-2">
       <label
@@ -77,26 +84,30 @@ export default function TagSelector() {
         )}
       >
         <ul className="space-y-3 p-3 text-sm text-gray-700 dark:text-gray-200">
-          {tags?.map((tag) => (
-            <li key={tag.id}>
-              <div className="flex items-center">
-                <input
-                  {...register("tags")}
-                  id="checkbox-item-1"
-                  type="checkbox"
-                  value={tag.id}
-                  name="tags"
-                  className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
-                />
-                <label
-                  htmlFor="checkbox-item-1"
-                  className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-                >
-                  {tag.name}
-                </label>
-              </div>
-            </li>
-          ))}
+          {error ? (
+            <li className="text-red-500">タグの取得に失敗しました</li>
+          ) : (
+            tags?.map((tag) => (
+              <li key={tag.id}>
+                <div className="flex items-center">
+                  <input
+                    {...register("tags")}
+                    id={`checkbox-item-${tag.id}`}
+                    type="checkbox"
+                    value={tag.id}
+                    name="tags"
+                    className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
+                  />
+                  <label
+                    htmlFor={`checkbox-item-${tag.id}`}
+                    className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+                  >
+                    {tag.name}
+                  </label>
+                </div>
+              </li>
+            ))
+          )}
         </ul>
       </div>
       {errors.tags && (
@@ -107,11 +118,3 @@ export default function TagSelector() {
     </div>
   );
 }
-function setArticle(tags: any) {
-  throw new Error("Function not implemented.");
-}
-
-function setError(arg0: boolean) {
-  throw new Error("Function not implemented.");
-}
-
