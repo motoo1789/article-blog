@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { useArticleForm } from "./ArticleFormContext";
+import { Tag } from "@/type/type";
+import { getTags } from "@/feature/articles/tags";
 
 export default function TagSelector() {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false);
+  const [error, setError] = useState(false);
   const {
     form: {
       register,
@@ -13,12 +16,23 @@ export default function TagSelector() {
     },
   } = useArticleForm();
 
-  const tags = [
-    { id: "1", name: "TypeScript" },
-    { id: "2", name: "React" },
-    { id: "3", name: "Next.js" },
-    { id: "4", name: "Node.js" },
-  ];
+  const [tags, setTags] = useState<Tag[] | null>(null);
+  useEffect(() => {
+    try {
+      getTags()
+        .then((resTags) => {
+          console.log("edit page useEffect fetchedArticle", resTags);
+          setTags(resTags);
+        })
+        .catch((err) => {
+          setError(true);
+          console.log("Error fetching tags:", err);
+        });
+    } catch (err) {
+      setError(true);
+      console.log("Error fetching tags:", err);
+    }
+  }, []);
 
   return (
     <div className="py-2">
@@ -70,42 +84,30 @@ export default function TagSelector() {
         )}
       >
         <ul className="space-y-3 p-3 text-sm text-gray-700 dark:text-gray-200">
-          <li>
-            <div className="flex items-center">
-              <input
-                {...register("tags")}
-                id="checkbox-item-1"
-                type="checkbox"
-                value="2"
-                name="tags"
-                className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
-              />
-              <label
-                htmlFor="checkbox-item-1"
-                className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-              >
-                React
-              </label>
-            </div>
-          </li>
-          <li>
-            <div className="flex items-center">
-              <input
-                {...register("tags")}
-                id="checkbox-item-2"
-                type="checkbox"
-                value="1"
-                name="tags"
-                className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
-              />
-              <label
-                htmlFor="checkbox-item-2"
-                className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-              >
-                TypeScript
-              </label>
-            </div>
-          </li>
+          {error ? (
+            <li className="text-red-500">タグの取得に失敗しました</li>
+          ) : (
+            tags?.map((tag) => (
+              <li key={tag.id}>
+                <div className="flex items-center">
+                  <input
+                    {...register("tags")}
+                    id={`checkbox-item-${tag.id}`}
+                    type="checkbox"
+                    value={tag.id}
+                    name="tags"
+                    className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
+                  />
+                  <label
+                    htmlFor={`checkbox-item-${tag.id}`}
+                    className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+                  >
+                    {tag.name}
+                  </label>
+                </div>
+              </li>
+            ))
+          )}
         </ul>
       </div>
       {errors.tags && (
