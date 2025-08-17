@@ -80,7 +80,7 @@ export default function MarkdownEditor(props: { value?: string }) {
                     },
                   }}
                 >
-                  {markdownValue ||
+                  {markdownValue || props.value ||
                     "# 見出し1\n\n**太字のテスト**\n\n*斜体のテスト*\n\n- リスト項目1\n> 引用テスト\n\n[リンクテスト](https://example.com)"}
                 </ReactMarkdown>
               </div>

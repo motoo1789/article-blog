@@ -43,7 +43,7 @@ export default function CreatePage() {
       <div className="flex h-full flex-col">
         <div className="mb-4 flex justify-between gap-4">
           <div className="text-3xl font-bold">新規作成</div>
-          <RoundButton label="投稿設定" onClick={() => setIsPopupOpen(true)} />
+          <RoundButton label="投稿設定" color="blue" colorStrong={500} onClick={() => setIsPopupOpen(true)} />
         </div>
 
         <TitleInput value={undefined} />

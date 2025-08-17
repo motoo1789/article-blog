@@ -87,7 +87,6 @@ export default function PublishSettingsModal({
             }}
             type="date"
             className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
-            value={prevDate}
           />
           {errors.publishDate?.message && (
             <p className="text-sm text-red-500">{errors.publishDate.message}</p>
@@ -106,7 +105,6 @@ export default function PublishSettingsModal({
             }}
             type="time"
             className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
-            value={prevDateTime}
           />
           {errors.publishTime?.message && (
             <p className="text-sm text-red-500">{errors.publishTime.message}</p>
@@ -123,7 +121,6 @@ export default function PublishSettingsModal({
                 className="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
                 id="publish-public"
                 type="radio"
-                checked={publishStatus === "public"}
               />
               <div className="ml-3 text-sm">
                 <label
@@ -142,7 +139,6 @@ export default function PublishSettingsModal({
                 className="h-5 w-5 border-gray-300 text-blue-600 focus:ring-blue-500"
                 id="publish-private"
                 type="radio"
-                checked={publishStatus === "private"}
               />
               <div className="ml-3 text-sm">
                 <label
