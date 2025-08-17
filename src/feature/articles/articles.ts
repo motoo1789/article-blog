@@ -1,3 +1,5 @@
+import axios from 'axios';
+
 
 const API_BASE_URL =
   (typeof window !== "undefined" ? "" : process.env.NEXT_PUBLIC_API_URL) ||
@@ -70,11 +72,16 @@ export async function postArticle(articleData: any) {
 export async function getArticle(id: string) {
   console.log("getArticle called with id:", id);
   try {
-    const response = await fetch(`${API_BASE_URL}/api/articles/${id}`);
-    if (!response.ok) {
+    const response = await axios.get(`${API_BASE_URL}/api/articles/${id}`);
+    if(response.status < 200 || response.status >= 300) {
       throw new Error("Failed to fetch article");
-    } 
-    const article = await response.json();
+    }
+    const article = response.data;
+    //const response = await fetch(`${API_BASE_URL}/api/articles/${id}`);
+    // if (!response.ok) {
+    //   throw new Error("Failed to fetch article");
+    // } 
+    // const article = await response.json();
     return article;
   } catch (error) {
     console.error("Error fetching article:", error);
