@@ -13,10 +13,13 @@ export default function TagSelector() {
     form: {
       register,
       formState: { errors },
+      watch,
     },
   } = useArticleForm();
 
   const [tags, setTags] = useState<Tag[] | null>(null);
+  const selectedTags = watch("tags") || []; // フォームから選択されたタグを取得
+
   useEffect(() => {
     try {
       getTags()
@@ -56,7 +59,9 @@ export default function TagSelector() {
           },
         )}
       >
-        タグの選択
+        {selectedTags.length > 0
+          ? `${selectedTags.length}個のタグが選択されています`
+          : "タグの選択"}
         <svg
           className="h-4 w-4"
           fill="none"
@@ -96,6 +101,7 @@ export default function TagSelector() {
                     type="checkbox"
                     value={tag.id}
                     name="tags"
+                    checked={selectedTags.includes(tag.id.toString())}
                     className="h-4 w-4 rounded-sm border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600 dark:ring-offset-gray-700 dark:focus:ring-blue-600 dark:focus:ring-offset-gray-700"
                   />
                   <label

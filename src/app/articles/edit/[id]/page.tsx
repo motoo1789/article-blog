@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import RoundButton from "@/components/ui/RoundButton";
-import { getArticle, postArticle } from "@/feature/articles/articles";
+import { getArticle, updateArticle } from "@/feature/articles/articles";
 
 // 分割したコンポーネントをインポート
 import {
@@ -56,7 +56,7 @@ export default function EditPage() {
       iconId: 1,
     };
 
-    postArticle(articleData);
+    updateArticle(id, articleData);
   };
 
   return (
@@ -83,6 +83,7 @@ export default function EditPage() {
           publishStatus={article?.published ? "public" : "private"}
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
+          publishTime={undefined}
         />
       </div>
     </ArticleFormProvider>

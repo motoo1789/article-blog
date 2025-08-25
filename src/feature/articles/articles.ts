@@ -65,6 +65,35 @@ export async function postArticle(articleData: any) {
   }
 }
 
+export async function updateArticle(id: string, articleData: any) {
+  console.log("updateArticle called with id:", id, "and data:", articleData);
+  try {
+    const response = await fetch(`/api/articles/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(articleData),
+    });
+
+    if (response.ok) {
+      console.log("Article updated successfully");
+      const result = await response.json();
+      return result;
+    } else {
+      console.error("Failed to update article:", response.status);
+      const error = await response.json();
+      console.error("Error details:", error);
+      throw new Error(
+        `Failed to update article: ${error.message || "Unknown error"}`,
+      );
+    }
+  } catch (error) {
+    console.error("Network error:", error);
+    throw error;
+  }
+}
+
 export async function getArticle(id: string) {
   console.log("getArticle called with id:", id);
 
