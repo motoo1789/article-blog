@@ -6,7 +6,9 @@ module.exports = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   safelist: [
-    { pattern: /bg-(red|blue|green)-(100|200|300|400|500)/ }
+    {
+      pattern: /^bg-(red|orange|rose|green|blue|yellow|purple|pink|gray)-(100|200|300|400|500|600|700|800|900)$/,
+    },  
   ],
   plugins: [
     require('@tailwindcss/typography'), 
