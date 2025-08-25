@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useArticleForm } from "./ArticleFormContext";
 
 export default function TitleInput(props: { value: string | undefined }) {
@@ -9,12 +10,17 @@ export default function TitleInput(props: { value: string | undefined }) {
       formState: { errors },
       trigger,
       setValue,
+      watch,
     },
   } = useArticleForm();
-  if(props.value && props.value !== ""){
-    setValue("title", props.value);
-  }
-  
+
+  // propsの値が変更されたときにフォームの値を更新
+  useEffect(() => {
+    if (props.value && props.value !== "") {
+      setValue("title", props.value);
+    }
+  }, [props.value, setValue]);
+
   return (
     <div>
       <label className="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
