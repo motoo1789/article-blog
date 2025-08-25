@@ -1,5 +1,4 @@
-import axios from 'axios';
-
+import axios from "axios";
 
 const API_BASE_URL =
   (typeof window !== "undefined" ? "" : process.env.NEXT_PUBLIC_API_URL) ||
@@ -41,19 +40,17 @@ export async function getArticles(query?: string) {
   }
 }
 
-
-
 export async function postArticle(articleData: any) {
   console.log("postArticle called with formData:");
   try {
-    const response = await fetch('/api/articles', {
-      method: 'POST',
+    const response = await fetch("/api/articles", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(articleData),
     });
-    
+
     if (response.ok) {
       console.log("Article posted successfully");
       const result = await response.json();
@@ -68,20 +65,20 @@ export async function postArticle(articleData: any) {
   }
 }
 
-
 export async function getArticle(id: string) {
   console.log("getArticle called with id:", id);
+
+  // idが数字かどうかをバリデーション
+  if (!id || !/^\d+$/.test(id)) {
+    console.error("Invalid article id:", id);
+    return null;
+  }
+
   try {
     const response = await axios.get(`${API_BASE_URL}/api/articles/${id}`);
-    if(response.status < 200 || response.status >= 300) {
-      throw new Error("Failed to fetch article");
-    }
+    // axiosは2xx以外のステータスで自動的に例外を投げるため、手動チェック不要
     const article = response.data;
-    //const response = await fetch(`${API_BASE_URL}/api/articles/${id}`);
-    // if (!response.ok) {
-    //   throw new Error("Failed to fetch article");
-    // } 
-    // const article = await response.json();
+
     return article;
   } catch (error) {
     console.error("Error fetching article:", error);
@@ -91,17 +88,24 @@ export async function getArticle(id: string) {
 
 export async function deleteArticle(id: string | null) {
   console.log("deleteArticle called with id:", id);
+
+  // idが数字かどうかをバリデーション
+  if (!id || !/^\d+$/.test(id)) {
+    console.error("Invalid article id:", id);
+    return null;
+  }
+
   try {
     const response = await fetch(`${API_BASE_URL}/api/articles/${id}`, {
-      method: 'DELETE',
+      method: "DELETE",
       body: JSON.stringify({ id: id }),
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
-    })
+    });
     if (!response.ok) {
       throw new Error("Failed to fetch article");
-    } 
+    }
     const article = await response.json();
     return article.message;
   } catch (error) {
@@ -109,5 +113,3 @@ export async function deleteArticle(id: string | null) {
     return null;
   }
 }
-
-
